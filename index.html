@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="https://yalli2.github.io/site_main_control/guard.js" data-site="spanish_time" data-speak-lang="es"></script><!-- smc-guard -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué hora es? · 스페인어 시간 표현 | 다인에듀</title>
+<meta name="description" content="스페인어로 시각 읽기·말하기, 하루 일과, 요일·날짜·연도, 시간 부사까지 — 시계를 돌리며 원어민 음성으로 익히고 퀴즈로 확인하는 인터랙티브 학습 사이트">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="gnav">
+  <div class="wrap gnav-in">
+    <a class="logo" href="#top"><span class="logo-mark">D</span><span class="logo-txt">다인에듀</span><span class="logo-sep"></span><span class="logo-sub">¿Qué hora es?</span></a>
+    <nav class="gnav-links">
+      <a href="#reloj">시각 말하기</a>
+      <a href="#reglas">규칙 정리</a>
+      <a href="#dia">하루 일과</a>
+      <a href="#fecha">요일·날짜</a>
+      <a href="#expr">시간 표현</a>
+      <a href="#quiz">퀴즈</a>
+    </nav>
+    <select id="voiceSel" class="btn sm" title="음성 선택" aria-label="음성 선택" style="max-width:150px"></select>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">스페인어 A1 · 시간 표현 완전 정복</span>
+      <h1>시계를 돌리면<br>스페인어 시각이 들립니다</h1>
+      <p>¿Qué hora es? — 몇 시인지 묻고 답하기부터 하루 일과, 요일·날짜·연도 읽기, 자주 쓰는 시간 부사까지. 시곗바늘을 직접 움직이고 원어민 음성으로 듣고, 퀴즈로 확인하세요.</p>
+      <div class="hero-links"><a href="#reloj">시계 돌려 보기 ›</a><a href="#reglas">규칙 한눈에 ›</a><a href="#quiz">퀴즈 풀기 ›</a></div>
+    </div>
+    <div style="display:grid;place-items:center">
+      <div class="card" style="text-align:center;min-width:260px">
+        <div class="ko">지금 서울은</div>
+        <div id="nowDigital" style="font-size:40px;font-weight:700;font-variant-numeric:tabular-nums">--:--</div>
+        <div id="nowPhrase" class="es" style="font-size:19px;margin:4px 0 10px">…</div>
+        <button class="btn sm" id="nowSay">🔊 지금 시각 듣기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 시계 -->
+<section class="sec" id="reloj">
+  <div class="wrap">
+    <h2 class="sec-title">① ¿Qué hora es? — 시계로 말하기</h2>
+    <p class="sec-sub">긴바늘·짧은바늘을 끌어서 돌리거나 아래 버튼을 눌러 보세요. 시각이 바뀔 때마다 스페인어 문장과 낱말 풀이가 함께 바뀝니다.</p>
+    <div class="card">
+      <div class="clockbox">
+        <svg class="clock" id="clock" viewBox="0 0 300 300" aria-label="아날로그 시계"></svg>
+        <div class="readout">
+          <div class="pill" id="h24pill" style="margin-bottom:10px"><button data-v="0" class="on">오전</button><button data-v="1">오후</button></div>
+          <div class="digital" id="digital">03:15</div>
+          <div class="phrase" id="phrase">Son las tres y cuarto.</div>
+          <div class="alt" id="alt"></div>
+          <div class="kor" id="kor"></div>
+          <div class="breakdown" id="breakdown"></div>
+          <div class="ctrls">
+            <button class="btn pri" id="sayBtn">🔊 듣기</button>
+            <button class="btn" id="slowBtn">🐢 천천히</button>
+            <button class="btn" data-step="-60">−1시간</button>
+            <button class="btn" data-step="-5">−5분</button>
+            <button class="btn" data-step="5">+5분</button>
+            <button class="btn" data-step="60">+1시간</button>
+            <button class="btn" id="randBtn">🎲 아무 시각</button>
+            <button class="btn" id="nowBtn">🕒 지금</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 규칙 -->
+<section class="sec alt" id="reglas">
+  <div class="wrap">
+    <h2 class="sec-title">② 규칙 한눈에 보기</h2>
+    <p class="sec-sub">스페인어 시각 표현은 다섯 가지 규칙만 알면 됩니다. 🔊를 누르면 예문을 들을 수 있어요.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0">1. Es la una / Son las …</h3>
+        <p>시각은 <b>hora(여성명사)</b>를 꾸미므로 숫자 앞에 <b>la/las</b>를 씁니다. 1시만 단수 <b>Es la una</b>, 나머지는 복수 <b>Son las</b>.</p>
+        <table class="t" id="ruleA"></table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">2. y (지나서) · menos (전)</h3>
+        <p>30분까지는 <b>y + 분</b>, 31분부터는 <b>다음 시 + menos + 남은 분</b>. 15분은 <b>cuarto</b>, 30분은 <b>media</b>.</p>
+        <table class="t" id="ruleB"></table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">3. 오전·오후는 de la …</h3>
+        <p>12시간제로 말할 때는 뒤에 하루의 때를 붙입니다.</p>
+        <div class="dayline" id="dayline"></div>
+        <div class="daylabels"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
+        <table class="t" id="ruleC" style="margin-top:12px"></table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">4. 묻기와 “몇 시에?”</h3>
+        <table class="t" id="ruleD"></table>
+        <h3>5. 24시간제 (공식 안내)</h3>
+        <p>기차·방송·공항 안내는 24시간제로 숫자를 그대로 읽습니다. 이때는 <b>y·menos·cuarto·media를 쓰지 않아요.</b></p>
+        <table class="t" id="ruleE"></table>
+      </div>
+    </div>
+    <div class="note" style="margin-top:22px"><b>지역 차이</b> — 중남미(특히 멕시코)에서는 “¿Qué horas son?”도 흔하고, 31분 이후에도 menos 대신 “las tres cuarenta(3시 40분)”처럼 숫자로 말하는 경우가 많습니다. 시험(DELE)에서는 두 방식 모두 정답이에요.</div>
+  </div>
+</section>
+
+<!-- 3 하루 일과 -->
+<section class="sec" id="dia">
+  <div class="wrap">
+    <h2 class="sec-title">③ 하루 일과 — ¿A qué hora …?</h2>
+    <p class="sec-sub">“몇 시에 ~하니?”에는 <b>a la una / a las …</b>로 답합니다. 재귀동사(me levanto, me ducho…)가 많이 나오니 함께 익혀 두세요.</p>
+    <div class="grid2">
+      <div>
+        <div class="pill" id="routinePill" style="margin-bottom:14px"><button class="on" data-p="yo">yo (나)</button><button data-p="ella">ella (그녀)</button><button data-p="nosotros">nosotros (우리)</button></div>
+        <div class="routine" id="routine"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">✍️ 나의 하루 만들기</h3>
+        <p class="ko" style="margin-top:0">활동과 시각을 고르면 스페인어 문장이 만들어집니다. 문장을 모아 짧은 자기소개 글로 써 보세요.</p>
+        <div style="display:grid;gap:10px">
+          <select id="myAct" class="btn" style="width:100%"></select>
+          <div style="display:flex;gap:8px"><input type="time" id="myTime" value="07:30" class="btn" style="flex:1"><button class="btn pri" id="myAdd">추가</button></div>
+        </div>
+        <ol id="myList" style="padding-left:20px;margin:14px 0 8px"></ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="mySay">🔊 전체 듣기</button><button class="btn sm" id="myCopy">📋 복사</button><button class="btn sm" id="myClear">지우기</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 날짜 -->
+<section class="sec alt" id="fecha">
+  <div class="wrap">
+    <h2 class="sec-title">④ 요일·달·날짜·연도</h2>
+    <p class="sec-sub">스페인어는 요일·달을 <b>소문자</b>로 쓰고, 날짜는 <b>“el + 숫자 + de + 달 + de + 연도”</b> 순서로 말합니다.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="calhead"><button class="btn sm" id="calPrev">‹</button><b id="calTitle"></b><button class="btn sm" id="calNext">›</button></div>
+        <div class="cal" id="cal"></div>
+        <div style="margin-top:16px">
+          <div class="ko">고른 날짜</div>
+          <div class="datesay" id="dateSay"></div>
+          <div class="ko" id="dateKo"></div>
+          <div class="breakdown" id="dateBreak"></div>
+          <div class="ctrls"><button class="btn pri" id="dateSayBtn">🔊 듣기</button><button class="btn" id="dateToday">오늘</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">요일 los días de la semana</h3>
+        <div class="words" id="wDays"></div>
+        <h3>달 los meses</h3>
+        <div class="words" id="wMonths"></div>
+        <div class="tip" style="margin-top:16px">“월요일에”는 전치사 없이 <b>el lunes</b>, “월요일마다”는 <b>los lunes</b>. 1일은 <b>el primero</b>(중남미) 또는 <b>el uno</b>(스페인)이라고 해요.</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3 style="margin-top:0">🔢 연도 읽기</h3>
+      <p class="ko" style="margin-top:0">연도는 영어처럼 두 자리씩 끊지 않고 <b>천 단위 숫자 그대로</b> 읽습니다. 연도를 입력해 보세요.</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input type="number" id="yearIn" value="2026" min="1" max="2999" class="btn" style="width:120px"><span class="es" id="yearOut" style="font-size:19px"></span><button class="say" id="yearSay">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 표현 -->
+<section class="sec" id="expr">
+  <div class="wrap">
+    <h2 class="sec-title">⑤ 꼭 알아야 할 시간 표현</h2>
+    <p class="sec-sub">어제·내일, 빈도, 기간을 나타내는 말들. 묶음별로 들으며 외워 보세요.</p>
+    <div class="pill" id="exprPill" style="margin-bottom:16px"></div>
+    <div class="words" id="exprWords"></div>
+    <div class="tip" style="margin-top:18px" id="exprTip"></div>
+  </div>
+</section>
+
+<!-- 6 퀴즈 -->
+<section class="sec alt" id="quiz">
+  <div class="wrap">
+    <h2 class="sec-title">⑥ 퀴즈</h2>
+    <p class="sec-sub">유형을 고르고 10문제를 풀어 보세요. 듣기 문제는 소리를 켜 주세요.</p>
+    <div class="pill" id="quizPill" style="margin-bottom:16px">
+      <button class="on" data-t="mix">종합</button>
+      <button data-t="read">시계 보고 고르기</button>
+      <button data-t="listen">듣고 시계 고르기</button>
+      <button data-t="write">시각 쓰기</button>
+      <button data-t="date">날짜·요일</button>
+    </div>
+    <div class="card quiz" id="quizBox"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">다인에듀 · 다인원격평생교육직업학원 — 스페인어 시간 표현 학습 사이트 · 음성은 브라우저의 스페인어 음성을 사용합니다 (Chrome·Edge 권장)</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
